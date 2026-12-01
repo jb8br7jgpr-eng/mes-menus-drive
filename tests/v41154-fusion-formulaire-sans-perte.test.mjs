@@ -176,6 +176,6 @@ test('V41.15.4 : conserve le modèle complet de sauvegarde Firebase sans modifie
  assert.doesNotMatch(readFn('continueCarrefourExistingReferenceV41153','applyCarrefourToOpenProductV413'),/productEditor\(/,'aucun basculement dans une autre fiche');
  assert.match(src,/showInCatalogue:Boolean\(old\?\.showInCatalogue\|\|mergedInDraft\)/);
  assert.match(src,/v34CloudRuntime\.commitLocalModification\(snapshot\)/);
- assert.match(index,/app\.js\?v=20261118-41-22-2-conditionnement/);
- assert.match(sw,/menus-drive-v41-22-2-pack-20261118/);
+ assert.match(index,/app\.js\?v=20261201-41-22-3-actions/);
+ assert.match(sw,/menus-drive-v41-22-3-actions-20261201/);
 });

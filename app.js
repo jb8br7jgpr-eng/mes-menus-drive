@@ -3129,20 +3129,19 @@ function openMealPickerV4116(index,kind='recipes'){
     '<span class="v4122-tab-icon">🍱</span><span>Restes</span>',
     '<span class="v4122-tab-icon">❄️</span><span>Congélateur</span>',
     '<span class="v4122-tab-icon">🛒</span><span>Produit</span>'][i]+'</button>').join('')+'</nav>';
- const otherChoices='<details class="v4121-special-choices"><summary>Autres possibilités : pas de repas ou commandé</summary>'+
-  '<div class="v41171-choices"><div class="v41171-choices-actions">'+
+ const specialChoices='<div class="v4123-special-actions v41171-choices-actions" role="group" aria-label="Autres choix pour ce repas">'+
   '<button type="button" class="btn secondary v41171-no-meal" data-action="mark-no-meal" data-index="'+index+
   '">🍽️ Pas de repas<small>Restaurant, invitation, sortie…</small></button>'+
   '<button type="button" class="btn secondary v41171-ordered" data-action="v41171-mark-ordered" data-index="'+index+
-  '">🍕 Repas commandé<small>Sans recette ni courses à générer</small></button></div></div></details>';
+  '">🍕 Repas commandé<small>Sans recette ni courses à générer</small></button></div>';
  showModal(menuMealLabelV411(index)+' · Composer',
   '<div class="v4119-composer" data-v4119-kind="'+selected+'">'+
   mealComposerVisualV4119(index,meal)+
   '<section class="v4121-add-area"><div class="v4119-add-heading"><strong>＋ Ajouter au repas</strong>'+
-  '<small>Choisis une catégorie : la sélection apparaît juste en dessous.</small></div>'+
-  tabs+'<div class="v4121-picker-panel" id="v4121PickerPanel">'+
+  '<small>Choisis une catégorie, puis un élément dans la liste.</small></div>'+
+  '<div class="v4123-composer-dock">'+tabs+specialChoices+'</div>'+
+  '<div class="v4121-picker-panel" id="v4121PickerPanel">'+
   mealPickerBodyV4121(index,selected)+'</div></section>'+
-  otherChoices+
   '<div class="v4119-footer"><button class="btn wide" data-action="v4119-finish" data-index="'+index+
   '">✓ Terminer mon repas</button></div></div>');
 }

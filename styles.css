@@ -1590,3 +1590,33 @@
 .v41222-drive-help strong{display:block;font-size:12px;line-height:1.45}
 .v41222-drive-help p{margin:9px 0 6px;font-size:12px;line-height:1.6}
 .v41222-drive-help small{font-size:10.5px;line-height:1.45;color:#766b55}
+
+/* V41.22.3 — les deux états spéciaux sont toujours visibles, directement sous les 4 sources. */
+.modal.v4116-menu-modal .v4123-composer-dock{
+ position:sticky;top:48px;z-index:2;
+ display:grid;gap:7px;min-width:0;
+ margin:0;padding:7px 0 10px;background:#fbfaf6;
+}
+.modal.v4116-menu-modal .v4123-composer-dock .v4121-source-nav{margin:0}
+.modal.v4116-menu-modal .v4123-special-actions.v41171-choices-actions{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ width:100%;min-width:0;gap:7px;margin:0;
+}
+.modal.v4116-menu-modal .v4123-special-actions .btn{
+ width:100%;min-width:0;min-height:62px;
+ padding:8px 7px;align-items:center;text-align:center;
+ justify-content:center;font-size:12px;line-height:1.2;
+ white-space:normal;overflow-wrap:anywhere;
+}
+.modal.v4116-menu-modal .v4123-special-actions .btn small{
+ font-size:9.5px;line-height:1.2;font-weight:550;
+}
+@media(max-width:375px){
+ .modal.v4116-menu-modal .v4123-special-actions.v41171-choices-actions{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+ .modal.v4116-menu-modal .v4123-special-actions .btn{
+  padding:7px 5px;min-height:59px;font-size:11px;
+ }
+ .modal.v4116-menu-modal .v4123-special-actions .btn small{font-size:9px}
+}

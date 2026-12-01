@@ -35,8 +35,10 @@ test('Le compositeur ouvert sur un créneau vide expose Pas de repas immédiatem
  assert.match(r.body,/data-action="mark-no-meal" data-index="1"/);
  assert.match(r.body,/Pas de repas/);
  assert.match(r.body,/Restaurant, invitation, sortie/);
- assert.ok(r.body.indexOf('data-action="mark-no-meal"')>r.body.indexOf('mealRecipeResults'),
-   'Les états spéciaux sont accessibles après le sélecteur unique');
+ assert.ok(r.body.indexOf('data-action="mark-no-meal"')<r.body.indexOf('mealRecipeResults'),
+   'Les choix spéciaux sont visibles immédiatement avant la liste des plats');
+ assert.ok(r.body.indexOf('v4121-source-nav')<r.body.indexOf('data-action="mark-no-meal"'));
+ assert.doesNotMatch(r.body,/<details class="v4121-special-choices"/);
 });
 test('Repas commandé accessible sans passer par un autre écran',()=>{
  const r=renderChoices();
@@ -74,8 +76,8 @@ test('Le sélecteur et les actions de repas historiques restent accessibles',()=
 });
 test('Le cache iPhone reference les nouveaux JS et CSS',()=>{
  for(const file of [index,sw]){
-  assert.match(file,/styles\.css\?v=20261118-41-22-2-conditionnement/);
-  assert.match(file,/app\.js\?v=20261118-41-22-2-conditionnement/);
+  assert.match(file,/styles\.css\?v=20261201-41-22-3-actions/);
+  assert.match(file,/app\.js\?v=20261201-41-22-3-actions/);
  }
- assert.match(sw,/menus-drive-v41-22-2-pack-20261118/);
+ assert.match(sw,/menus-drive-v41-22-3-actions-20261201/);
 });
